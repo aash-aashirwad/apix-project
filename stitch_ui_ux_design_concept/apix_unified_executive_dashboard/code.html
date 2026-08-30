@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>APIx Airfare Price Index - Executive Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-surface-variant": "#c5c6cd",
+                      "outline": "#8f9097",
+                      "surface-container-low": "#0d1c2d",
+                      "inverse-on-surface": "#233143",
+                      "surface-container": "#122131",
+                      "data-teal": "#2DD4BF",
+                      "primary": "#bcc7de",
+                      "on-error": "#690005",
+                      "primary-fixed-dim": "#bcc7de",
+                      "tertiary": "#7bd0ff",
+                      "on-surface": "#d4e4fa",
+                      "inverse-primary": "#545f73",
+                      "price-surge": "#EF4444",
+                      "surface-container-lowest": "#010f1f",
+                      "tertiary-fixed-dim": "#7bd0ff",
+                      "on-secondary-container": "#004d44",
+                      "tertiary-container": "#002c3e",
+                      "tertiary-fixed": "#c4e7ff",
+                      "on-secondary-fixed-variant": "#005047",
+                      "surface-tint": "#bcc7de",
+                      "background": "#051424",
+                      "primary-fixed": "#d8e3fb",
+                      "surface-container-highest": "#273647",
+                      "secondary": "#44e2cd",
+                      "inverse-surface": "#d4e4fa",
+                      "institutional-gray": "#94A3B8",
+                      "outline-variant": "#45474c",
+                      "on-tertiary-fixed-variant": "#004c69",
+                      "on-tertiary-container": "#009acf",
+                      "on-tertiary": "#00354a",
+                      "on-background": "#d4e4fa",
+                      "primary-container": "#1e293b",
+                      "on-error-container": "#ffdad6",
+                      "electric-blue": "#38BDF8",
+                      "surface-container-high": "#1c2b3c",
+                      "on-tertiary-fixed": "#001e2c",
+                      "surface-dim": "#051424",
+                      "index-blue": "#1E293B",
+                      "surface-bright": "#2c3a4c",
+                      "secondary-fixed": "#62fae3",
+                      "on-primary-fixed-variant": "#3c475a",
+                      "secondary-container": "#03c6b2",
+                      "on-secondary": "#003731",
+                      "on-primary-container": "#8590a6",
+                      "on-primary": "#263143",
+                      "error-container": "#93000a",
+                      "secondary-fixed-dim": "#3cddc7",
+                      "on-primary-fixed": "#111c2d",
+                      "price-drop": "#10B981",
+                      "border-subtle": "rgba(148, 163, 184, 0.1)",
+                      "surface": "#051424",
+                      "surface-variant": "#273647",
+                      "on-secondary-fixed": "#00201c",
+                      "error": "#ffb4ab",
+                      "surface-dark": "#0F172A"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "margin-mobile": "16px",
+                      "gutter": "16px",
+                      "container-max": "1440px",
+                      "base": "4px",
+                      "margin-desktop": "32px"
+              },
+              "fontFamily": {
+                      "body-sm": [
+                              "Inter"
+                      ],
+                      "metadata": [
+                              "Inter"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "label-mono": [
+                              "JetBrains Mono"
+                      ],
+                      "display-xl": [
+                              "Inter"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "headline-md": [
+                              "Inter"
+                      ],
+                      "headline-lg": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "body-sm": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "metadata": [
+                              "11px",
+                              {
+                                      "lineHeight": "14px",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-mono": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "display-xl": [
+                              "48px",
+                              {
+                                      "lineHeight": "56px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "fontWeight": "600"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+    </script>
+<style>
+        /* Glassmorphism utility */
+        .glass-panel {
+            background-color: rgba(30, 41, 59, 0.7); /* Index Blue semi-transparent */
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(148, 163, 184, 0.1);
+        }
+        
+        /* Grid definitions */
+        .grid-dashboard {
+            display: grid;
+            grid-template-columns: repeat(12, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        /* Subtle Inner Glow for active/focus */
+        .inner-glow {
+            box-shadow: inset 0 0 8px rgba(45, 212, 191, 0.2); /* Data Teal glow */
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md antialiased min-h-screen flex selection:bg-electric-blue/30 selection:text-white overflow-x-hidden">
+<!-- SideNavBar -->
+<aside class="bg-surface-container-low dark:bg-surface-container-low h-screen w-64 fixed left-0 top-0 border-r border-border-subtle flex flex-col h-full py-6 z-40">
+<!-- Header -->
+<div class="px-6 mb-8 flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-index-blue border border-border-subtle flex items-center justify-center flex-shrink-0">
+<!-- MoSPI Logo Placeholder -->
+<span class="material-symbols-outlined text-institutional-gray text-xl" style="font-variation-settings: 'FILL' 1;">account_balance</span>
+</div>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-on-surface">APIx Index</h1>
+<p class="font-metadata text-metadata text-institutional-gray mt-1">MoSPI Real-time Airfare</p>
+</div>
+</div>
+<!-- Navigation -->
+<nav class="flex-1 flex flex-col gap-1 px-3 overflow-y-auto">
+<!-- Active Tab: Executive Dashboard -->
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-secondary font-bold border-r-4 border-secondary bg-surface-container-high transition-colors group" href="#">
+<span class="material-symbols-outlined text-secondary transition-colors" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="font-body-sm text-body-sm">Executive Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant font-medium hover:bg-surface-container-highest hover:text-on-surface transition-colors group" href="#">
+<span class="material-symbols-outlined text-institutional-gray group-hover:text-on-surface transition-colors">insights</span>
+<span class="font-body-sm text-body-sm">Route Analytics</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant font-medium hover:bg-surface-container-highest hover:text-on-surface transition-colors group" href="#">
+<span class="material-symbols-outlined text-institutional-gray group-hover:text-on-surface transition-colors">api</span>
+<span class="font-body-sm text-body-sm">Institutional API</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant font-medium hover:bg-surface-container-highest hover:text-on-surface transition-colors group" href="#">
+<span class="material-symbols-outlined text-institutional-gray group-hover:text-on-surface transition-colors">fact_check</span>
+<span class="font-body-sm text-body-sm">CPI Validation</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant font-medium hover:bg-surface-container-highest hover:text-on-surface transition-colors group" href="#">
+<span class="material-symbols-outlined text-institutional-gray group-hover:text-on-surface transition-colors">settings_applications</span>
+<span class="font-body-sm text-body-sm">Admin Ops</span>
+</a>
+</nav>
+<!-- CTA -->
+<div class="px-6 mt-6 mb-6">
+<button class="w-full bg-data-teal text-background font-body-sm text-body-sm font-semibold py-2.5 px-4 rounded-lg hover:bg-secondary transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">download</span>
+                Download Report
+            </button>
+</div>
+<!-- Footer Tabs -->
+<div class="px-3 pt-6 border-t border-border-subtle flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-institutional-gray font-body-sm text-body-sm hover:bg-surface-container-highest hover:text-on-surface transition-colors group" href="#">
+<span class="material-symbols-outlined text-institutional-gray group-hover:text-on-surface transition-colors text-sm">cloud_done</span>
+                System Status
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-institutional-gray font-body-sm text-body-sm hover:bg-surface-container-highest hover:text-on-surface transition-colors group" href="#">
+<span class="material-symbols-outlined text-institutional-gray group-hover:text-on-surface transition-colors text-sm">menu_book</span>
+                Documentation
+            </a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<div class="flex-1 flex flex-col min-h-screen ml-64 bg-surface-dark relative">
+<!-- TopNavBar -->
+<header class="bg-surface/80 dark:bg-surface/80 backdrop-blur-md docked full-width top-0 sticky z-30 border-b border-border-subtle">
+<div class="flex justify-between items-center h-16 px-margin-desktop w-full max-w-container-max mx-auto">
+<!-- Brand / Current Context -->
+<div class="flex items-center gap-6">
+<span class="font-headline-md text-headline-md tracking-tight text-on-surface font-semibold">APIx Airfare Price Index</span>
+<!-- Navigation Links -->
+<nav class="hidden md:flex items-center gap-6 ml-4">
+<a class="font-label-mono text-label-mono text-electric-blue font-bold border-b-2 border-electric-blue pb-1 hover:text-secondary transition-all" href="#">Live Feed</a>
+<a class="font-label-mono text-label-mono text-institutional-gray hover:text-secondary transition-all" href="#">Global Map</a>
+<a class="font-label-mono text-label-mono text-institutional-gray hover:text-secondary transition-all" href="#">Market Pulse</a>
+</nav>
+</div>
+<!-- Trailing Actions -->
+<div class="flex items-center gap-4">
+<!-- Search Bar placeholder -->
+<div class="relative hidden lg:block group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-institutional-gray text-sm">search</span>
+<input class="bg-surface-container-highest border border-border-subtle rounded-full py-1.5 pl-9 pr-4 text-body-sm text-on-surface focus:outline-none focus:border-electric-blue focus:ring-1 focus:ring-electric-blue transition-all w-64 placeholder:text-institutional-gray font-body-sm" placeholder="Search routes, cities..." type="text"/>
+</div>
+<!-- Icon Actions -->
+<button class="p-2 text-institutional-gray hover:text-secondary transition-all rounded-full hover:bg-surface-container-highest">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 text-institutional-gray hover:text-secondary transition-all rounded-full hover:bg-surface-container-highest">
+<span class="material-symbols-outlined">help_outline</span>
+</button>
+<div class="w-px h-6 bg-border-subtle mx-2"></div>
+<!-- Primary Action -->
+<button class="font-label-mono text-label-mono text-institutional-gray border border-institutional-gray hover:text-electric-blue hover:border-electric-blue px-4 py-1.5 rounded transition-all">
+                        Institutional Login
+                    </button>
+<!-- Profile Avatar -->
+<div class="w-8 h-8 rounded-full bg-surface-container-highest border border-border-subtle flex items-center justify-center overflow-hidden cursor-pointer hover:border-electric-blue transition-colors ml-2">
+<img alt="Admin User Profile" class="w-full h-full object-cover" data-alt="A small, professional headshot photo of an administrator in a sleek corporate environment. High contrast, dark mode compatible." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCA2K2by1UtEfouRdmve14SY1opq2huq46WGLoprhS-hrQvLApx011KVIdY4OrAEbP3eY66Z9dCztP8OI6kH3MBG88EuHh2C44qT-V6q0987FAxgB1ixEGdevF3NkFDMS7lwZnMxqT04xDTrpyuXRJAuJFxFsJudhLFZvZUoV2guupIA6Vd-Ib4LPzJvCV2psKqs0wl637Hsa-hfVjI08OYKKGTZJbkJ20w6yhJewT43erbiSNBhhi1oQ"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Dashboard Canvas -->
+<main class="flex-1 w-full max-w-container-max mx-auto px-margin-desktop py-8 relative z-10 flex flex-col gap-6">
+<!-- Grid Layout -->
+<div class="grid-dashboard">
+<!-- Hero Index Metric (Spans 4 cols on desktop) -->
+<div class="col-span-12 lg:col-span-4 glass-panel rounded-xl p-6 flex flex-col justify-between relative overflow-hidden group">
+<!-- Subtle background glow -->
+<div class="absolute -top-24 -right-24 w-48 h-48 bg-electric-blue/10 rounded-full blur-3xl group-hover:bg-electric-blue/20 transition-all duration-700"></div>
+<div>
+<div class="flex items-center justify-between mb-2">
+<h2 class="font-body-lg text-body-lg text-on-surface font-medium">Real-Time APIx</h2>
+<span class="flex items-center gap-1 bg-surface-container-highest px-2 py-1 rounded text-price-drop font-label-mono text-label-mono inner-glow">
+<span class="material-symbols-outlined text-[14px]">arrow_downward</span>
+                                -1.2%
+                            </span>
+</div>
+<p class="font-metadata text-metadata text-institutional-gray">Base: 100 (Jan 1, 2024)</p>
+</div>
+<div class="my-6 flex items-end gap-3">
+<!-- High-tech digit treatment -->
+<div class="font-display-xl text-display-xl text-white font-bold tracking-tighter tabular-nums leading-none flex gap-1">
+<span class="bg-surface-container-high px-1 rounded shadow-inner">1</span>
+<span class="bg-surface-container-high px-1 rounded shadow-inner">1</span>
+<span class="bg-surface-container-high px-1 rounded shadow-inner">2</span>
+<span class="text-electric-blue">.</span>
+<span class="bg-surface-container-high px-1 rounded shadow-inner text-on-surface-variant">4</span>
+<span class="bg-surface-container-high px-1 rounded shadow-inner text-on-surface-variant">5</span>
+</div>
+</div>
+<div class="flex items-center justify-between border-t border-border-subtle pt-4 mt-auto">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-data-teal animate-pulse"></div>
+<span class="font-metadata text-metadata text-institutional-gray uppercase tracking-widest">Live Sync</span>
+</div>
+<span class="font-label-mono text-label-mono text-institutional-gray">Last computed: 14:03:22 UTC</span>
+</div>
+</div>
+<!-- Executive Summary Stats (Spans 8 cols) -->
+<div class="col-span-12 lg:col-span-8 glass-panel rounded-xl p-6 flex flex-col justify-between">
+<h3 class="font-body-md text-body-md text-institutional-gray mb-4">Network Health Overview</h3>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 h-full">
+<!-- KPI 1 -->
+<div class="bg-surface/50 border border-border-subtle rounded-lg p-4 flex flex-col justify-center relative overflow-hidden">
+<div class="absolute top-0 left-0 w-1 h-full bg-data-teal"></div>
+<span class="font-metadata text-metadata text-institutional-gray uppercase mb-1">Basket Freshness</span>
+<div class="flex items-end gap-2">
+<span class="font-headline-lg text-headline-lg text-on-surface font-semibold">99.8</span>
+<span class="font-label-mono text-label-mono text-data-teal mb-1">%</span>
+</div>
+<p class="font-metadata text-metadata text-institutional-gray mt-2">Data points &lt; 5m old</p>
+</div>
+<!-- KPI 2 -->
+<div class="bg-surface/50 border border-border-subtle rounded-lg p-4 flex flex-col justify-center relative overflow-hidden">
+<div class="absolute top-0 left-0 w-1 h-full bg-price-surge"></div>
+<span class="font-metadata text-metadata text-institutional-gray uppercase mb-1">Active Alerts</span>
+<div class="flex items-end gap-2">
+<span class="font-headline-lg text-headline-lg text-on-surface font-semibold">14</span>
+</div>
+<p class="font-metadata text-metadata text-institutional-gray mt-2">Requiring review</p>
+</div>
+<!-- KPI 3 -->
+<div class="bg-surface/50 border border-border-subtle rounded-lg p-4 flex flex-col justify-center relative overflow-hidden">
+<div class="absolute top-0 left-0 w-1 h-full bg-electric-blue"></div>
+<span class="font-metadata text-metadata text-institutional-gray uppercase mb-1">CPI Correlation</span>
+<div class="flex items-end gap-2">
+<span class="font-headline-lg text-headline-lg text-on-surface font-semibold">0.92</span>
+<span class="font-label-mono text-label-mono text-institutional-gray mb-1">Pearson (r)</span>
+</div>
+<p class="font-metadata text-metadata text-institutional-gray mt-2">30-day trailing avg</p>
+</div>
+</div>
+</div>
+<!-- Global Flight Network (Spans 12 cols, main visual area) -->
+<div class="col-span-12 glass-panel rounded-xl overflow-hidden relative" style="height: 480px;">
+<!-- Placeholder for 3D Globe Animation -->
+<div class="absolute inset-0 z-0 bg-surface-dark">
+<!-- Fallback background image representing the globe if animation fails to load, matching the dark theme -->
+<div class="absolute inset-0 bg-cover bg-center opacity-40" data-alt="A dark, abstract digital representation of a globe viewed from space. High contrast, neon teal and electric blue glowing flight paths connecting major global cities on a deep navy background. Designed as a high-tech data visualization interface." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuChLfDj72wdvPkxnxT0YbvXKOkpaV_GDe6wX7iDp5jlmS_FNffDFxobI_Gop3uFyVKxGJHfKd03eY6sr-udQWtvD_hdQuakodWwBTxW-2w7mkOVKdiJhEQ-df0KMH1JaKzdbheiKSzBCwLDZ45rd4gyWwLB-PgD_A1hMZ41BSScjPZ00Zn2mEeBMfHUBIKPhK-jadnldTuppkQhrk_4musKyJZPfpW9-wF4jfHfreBJEzzvpPWI69hLMw')"></div>
+<!-- The requested 3D visualization asset -->
+
+</div>
+<!-- Overlay UI for the Map -->
+<div class="absolute inset-0 z-10 pointer-events-none p-6 flex flex-col justify-between">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-body-lg text-body-lg text-white font-semibold drop-shadow-md">Global Route Basket</h3>
+<p class="font-metadata text-metadata text-institutional-gray drop-shadow-md">Top 10 High-Volume Corridors</p>
+</div>
+<!-- Map controls overlay -->
+<div class="flex flex-col gap-2 pointer-events-auto">
+<button class="w-8 h-8 rounded bg-surface/80 backdrop-blur border border-border-subtle flex items-center justify-center text-on-surface hover:text-electric-blue hover:border-electric-blue transition-colors">
+<span class="material-symbols-outlined text-sm">add</span>
+</button>
+<button class="w-8 h-8 rounded bg-surface/80 backdrop-blur border border-border-subtle flex items-center justify-center text-on-surface hover:text-electric-blue hover:border-electric-blue transition-colors">
+<span class="material-symbols-outlined text-sm">remove</span>
+</button>
+<button class="w-8 h-8 rounded bg-surface/80 backdrop-blur border border-border-subtle flex items-center justify-center text-on-surface hover:text-electric-blue hover:border-electric-blue transition-colors mt-2">
+<span class="material-symbols-outlined text-sm">filter_alt</span>
+</button>
+</div>
+</div>
+<!-- Legend -->
+<div class="bg-surface/80 backdrop-blur border border-border-subtle rounded-lg p-3 inline-block self-start pointer-events-auto">
+<div class="flex gap-4">
+<div class="flex items-center gap-2">
+<div class="w-3 h-[2px] bg-electric-blue"></div>
+<span class="font-metadata text-metadata text-institutional-gray">Stable Vol</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-3 h-[2px] bg-price-surge"></div>
+<span class="font-metadata text-metadata text-institutional-gray">High Volatility</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Recent Fare Volatility Feed (Spans 12 cols below map) -->
+<div class="col-span-12 glass-panel rounded-xl p-6">
+<div class="flex justify-between items-center mb-4">
+<h3 class="font-body-md text-body-md text-on-surface font-medium">Recent Fare Volatility Feed</h3>
+<a class="font-label-mono text-label-mono text-electric-blue hover:text-secondary transition-colors flex items-center gap-1" href="#">
+                            View All <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</a>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-border-subtle">
+<th class="py-2 px-4 font-metadata text-metadata text-institutional-gray uppercase tracking-wider font-normal">Route</th>
+<th class="py-2 px-4 font-metadata text-metadata text-institutional-gray uppercase tracking-wider font-normal">Carrier</th>
+<th class="py-2 px-4 font-metadata text-metadata text-institutional-gray uppercase tracking-wider font-normal text-right">Avg Fare (USD)</th>
+<th class="py-2 px-4 font-metadata text-metadata text-institutional-gray uppercase tracking-wider font-normal text-right">24h Shift</th>
+<th class="py-2 px-4 font-metadata text-metadata text-institutional-gray uppercase tracking-wider font-normal">Status</th>
+</tr>
+</thead>
+<tbody class="font-label-mono text-label-mono text-on-surface">
+<tr class="border-b border-border-subtle hover:bg-surface-container-highest/50 transition-colors">
+<td class="py-3 px-4 flex items-center gap-2">
+<span class="text-on-surface font-medium">JFK</span>
+<span class="material-symbols-outlined text-institutional-gray text-[14px]">flight_takeoff</span>
+<span class="text-on-surface font-medium">LHR</span>
+</td>
+<td class="py-3 px-4 text-institutional-gray">Multiple</td>
+<td class="py-3 px-4 text-right tabular-nums">$1,245.00</td>
+<td class="py-3 px-4 text-right tabular-nums text-price-surge flex justify-end items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">arrow_upward</span> +8.4%
+                                    </td>
+<td class="py-3 px-4">
+<span class="bg-price-surge/10 text-price-surge border border-price-surge/30 px-2 py-0.5 rounded text-[10px] uppercase tracking-wider font-bold">Surge Alert</span>
+</td>
+</tr>
+<tr class="border-b border-border-subtle hover:bg-surface-container-highest/50 transition-colors">
+<td class="py-3 px-4 flex items-center gap-2">
+<span class="text-on-surface font-medium">DEL</span>
+<span class="material-symbols-outlined text-institutional-gray text-[14px]">flight_takeoff</span>
+<span class="text-on-surface font-medium">BOM</span>
+</td>
+<td class="py-3 px-4 text-institutional-gray">Vistara/AI</td>
+<td class="py-3 px-4 text-right tabular-nums">$142.50</td>
+<td class="py-3 px-4 text-right tabular-nums text-price-drop flex justify-end items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">arrow_downward</span> -3.2%
+                                    </td>
+<td class="py-3 px-4">
+<span class="bg-price-drop/10 text-price-drop border border-price-drop/30 px-2 py-0.5 rounded text-[10px] uppercase tracking-wider font-bold">Correction</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-highest/50 transition-colors">
+<td class="py-3 px-4 flex items-center gap-2">
+<span class="text-on-surface font-medium">SIN</span>
+<span class="material-symbols-outlined text-institutional-gray text-[14px]">flight_takeoff</span>
+<span class="text-on-surface font-medium">HKG</span>
+</td>
+<td class="py-3 px-4 text-institutional-gray">SQ/CX</td>
+<td class="py-3 px-4 text-right tabular-nums">$410.20</td>
+<td class="py-3 px-4 text-right tabular-nums text-institutional-gray flex justify-end items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">horizontal_rule</span> 0.0%
+                                    </td>
+<td class="py-3 px-4">
+<span class="text-institutional-gray text-[10px] uppercase tracking-wider">Stable</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest w-full py-8 mt-auto border-t border-border-subtle">
+<div class="flex flex-col items-center gap-4 text-center px-margin-desktop max-w-container-max mx-auto">
+<p class="font-body-sm text-body-sm uppercase tracking-widest text-on-surface font-semibold">
+                    Ministry of Statistics and Programme Implementation
+                </p>
+<div class="flex flex-wrap justify-center gap-6 font-metadata text-metadata">
+<a class="text-institutional-gray hover:text-electric-blue transition-colors" href="#">Security Policy</a>
+<a class="text-institutional-gray hover:text-electric-blue transition-colors" href="#">API Documentation</a>
+<a class="text-institutional-gray hover:text-electric-blue transition-colors" href="#">Data Methodology</a>
+<a class="text-institutional-gray hover:text-electric-blue transition-colors" href="#">Ground Truth Protocol</a>
+</div>
+<p class="font-metadata text-metadata text-institutional-gray mt-2">
+                    © 2024 Ministry of Statistics and Programme Implementation (MoSPI), Government of India.
+                </p>
+</div>
+</footer>
+</div>
+</body></html>
